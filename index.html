@@ -1,1 +1,86 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Descendant: Survival Protocol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="intro" class="screen">
+    <div class="intro-content">
+        <p class="tag">A SURVIVAL ADVENTURE</p>
+        <h1>AMAZON<br>DESCENDANT</h1>
+        <h2>SURVIVAL PROTOCOL</h2>
+        <p>Survive the Fall. Conquer the Canopy.</p>
+
+        <select id="difficulty">
+            <option value="explorer">Explorer - Easy</option>
+            <option value="survivor">Survivor - Normal</option>
+            <option value="pathfinder">Pathfinder - Permadeath</option>
+        </select>
+
+        <button onclick="startGame()">ENTER THE JUNGLE</button>
+        <p class="controls">WASD / ARROW KEYS: MOVE<br>
+        E: COLLECT & INTERACT | C: CRAFT</p>
+    </div>
+</div>
+
+<div id="game" class="hidden">
+    <header>
+        <div class="brand">AMAZON DESCENDANT</div>
+        <div id="level">MISSION: THE DESCENT</div>
+        <div id="clock">DAY 1 | 08:00</div>
+    </header>
+
+    <main>
+        <section class="game-area">
+            <canvas id="gameCanvas" width="1000" height="600"></canvas>
+            <div id="message">Survive the Amazon.</div>
+        </section>
+
+        <aside class="panel">
+            <h2>STATUS</h2>
+            <p>❤️ Health: <span id="health">100</span></p>
+            <p>🍖 Hunger: <span id="hunger">100</span></p>
+            <p>🛡️ Difficulty: <span id="mode">Explorer</span></p>
+
+            <hr>
+            <h2>INVENTORY</h2>
+            <p>🪵 Wood: <span id="wood">0</span></p>
+            <p>🪨 Stone: <span id="stone">0</span></p>
+            <p>🌿 Herbs: <span id="herbs">0</span></p>
+
+            <hr>
+            <h2>MISSION</h2>
+            <p id="objective">Explore the crash site.</p>
+
+            <button onclick="craftItem()">CRAFT MEDKIT</button>
+            <button onclick="useMedkit()">USE MEDKIT</button>
+            <button onclick="saveGame()">SAVE GAME</button>
+            <button onclick="togglePause()">PAUSE</button>
+        </aside>
+    </main>
+
+    <footer>
+        <span>WASD / ARROWS: MOVE</span>
+        <span>E: COLLECT</span>
+        <span>C: CRAFT</span>
+        <span>ESC: PAUSE</span>
+    </footer>
+</div>
+
+<div id="gameOver" class="screen hidden">
+    <div class="intro-content">
+        <h1>YOU HAVE FALLEN</h1>
+        <p id="deathMessage">The jungle has claimed another survivor.</p>
+        <button onclick="location.reload()">TRY AGAIN</button>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
+
