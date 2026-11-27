@@ -1,0 +1,178 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #07140d;
+    color: #e9f5df;
+    font-family: Arial, sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(#06130dc9, #06130de8),
+        radial-gradient(circle, #315b2b, #07140d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+}
+
+.intro-content {
+    padding: 30px;
+}
+
+.tag {
+    color: #d7a947;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    color: #c4d89c;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #71a33a;
+}
+
+h2 {
+    color: #d9aa52;
+    margin: 15px 0;
+}
+
+.intro-content p {
+    margin: 15px;
+}
+
+select, button {
+    padding: 13px 20px;
+    margin: 10px;
+    background: #24452b;
+    color: white;
+    border: 1px solid #a2c46b;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #537e39;
+}
+
+.controls {
+    font-size: 12px;
+    line-height: 2;
+    color: #a4b89d;
+}
+
+header {
+    height: 55px;
+    background: #101f15;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-bottom: 2px solid #526d36;
+    font-size: 13px;
+}
+
+.brand {
+    font-weight: bold;
+    color: #c5d997;
+}
+
+main {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+}
+
+.game-area {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: #254b27;
+    border: 2px solid #66864a;
+    border-radius: 6px;
+}
+
+#message {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    padding: 12px;
+    background: #07140dcc;
+    border-radius: 5px;
+    color: #e9d68e;
+    pointer-events: none;
+}
+
+.panel {
+    width: 220px;
+    flex-shrink: 0;
+    background: #13271a;
+    padding: 15px;
+    border: 1px solid #526d36;
+    border-radius: 6px;
+}
+
+.panel h2 {
+    font-size: 16px;
+}
+
+.panel p {
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.panel button {
+    width: 100%;
+    margin: 8px 0;
+    font-size: 11px;
+}
+
+hr {
+    border-color: #526d36;
+    margin: 15px 0;
+}
+
+footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #101f15;
+    font-size: 12px;
+    color: #c5d997;
+}
+
+@media(max-width: 750px) {
+    main {
+        flex-direction: column;
+    }
+
+    .panel {
+        width: 100%;
+    }
+
+    header {
+        font-size: 10px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
